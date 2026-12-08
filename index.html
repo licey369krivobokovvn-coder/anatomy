@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анатомия человека: черновик сайта</title>
+<meta name="claude:search" content="Учебный информационный сайт по анатомии человека на русском языке. Можно нажимать на органы на схеме тела и читать, что они делают, смотреть системы органов, проходить мини-тест и искать термины в глоссарии. Похож на школьный атлас анатомии и учебные сайты по биологии.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6FA;--surface:#FFFFFF;--ink:#101B2D;--muted:#4A576B;--line:#D3DCE8;--body:#DCE5F0;--organ:#E8A5AE;--organ-sel:#C8243C;--accent:#1F5FD1;--on-accent:#FFFFFF;--ok:#1B7F4B;--bad:#B3261E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1422;--surface:#131E31;--ink:#E8EEF7;--muted:#A5B2C6;--line:#2A3850;--body:#1B2A42;--organ:#6B3A48;--organ-sel:#FF6B80;--accent:#6EA2FF;--on-accent:#0C1422;--ok:#5FD393;--bad:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1422;--surface:#131E31;--ink:#E8EEF7;--muted:#A5B2C6;--line:#2A3850;--body:#1B2A42;--organ:#6B3A48;--organ-sel:#FF6B80;--accent:#6EA2FF;--on-accent:#0C1422;--ok:#5FD393;--bad:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,Arial,sans-serif;font-size:18px;line-height:1.6}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;margin:0 0 20px;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.5vw,38px);line-height:1.15;font-weight:800;margin:0 0 12px}
+h3{font-size:20px;margin:0 0 4px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 72px}
+.lead{font-size:21px;color:var(--muted);max-width:34em}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stage svg{display:block;width:100%;max-height:520px;height:auto}
+.silh{fill:var(--body)}
+.organ{cursor:pointer}
+.organ .shape{fill:var(--organ);stroke:var(--surface);stroke-width:2;transition:fill .15s}
+.organ:hover .shape{fill:var(--organ-sel);opacity:.7}
+.organ.on .shape{fill:var(--organ-sel);opacity:1}
+.organ:focus-visible{outline:none}
+.organ:focus-visible .shape{stroke:var(--accent);stroke-width:4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.chip,.btn{font:inherit;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn{background:var(--accent);color:var(--on-accent);border-color:var(--accent);border-radius:10px;padding:10px 20px}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.info{border-left:4px solid var(--organ-sel);padding:4px 0 4px 18px;min-height:132px}
+.info .sys{color:var(--muted);font-size:16px;margin-bottom:6px}
+section.blk{padding:64px 0;border-top:1px solid var(--line)}
+.sys-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:24px}
+.sys-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.sys-item p{margin:0}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:720px;margin-top:24px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{min-height:52px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=search]{font:inherit;width:100%;max-width:420px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);margin:16px 0 8px}
+dl{margin:0}
+.term{padding:14px 0;border-bottom:1px solid var(--line);max-width:720px}
+.term dt{font-weight:800}
+.term dd{margin:2px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:16px}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding:36px 0 48px}.sys-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top">Анатомия человека</a>
+<nav aria-label="Разделы сайта"><a href="#atlas">Схема тела</a><a href="#systems">Системы органов</a><a href="#quiz">Мини-тест</a><a href="#glossary">Глоссарий</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+<div class="hero" id="atlas">
+<div>
+<h1>Анатомия человека на понятном языке</h1>
+<p class="lead">Нажмите на орган на схеме и узнайте, где он находится и что делает. Потом проверьте себя в мини-тесте.</p>
+<div class="chips" id="chips" role="group" aria-label="Выбор органа"></div>
+<div class="info" aria-live="polite">
+<div class="sys" id="o-sys"></div>
+<h3 id="o-name"></h3>
+<p id="o-text"></p>
+</div>
+</div>
+<div class="stage">
+<svg viewBox="0 0 300 580" role="group" aria-label="Схема тела человека с органами">
+<circle class="silh" cx="150" cy="48" r="34"/>
+<rect class="silh" x="136" y="78" width="28" height="30" rx="8"/>
+<path class="silh" d="M98 106 Q150 90 202 106 L212 336 Q150 352 88 336 Z"/>
+<path class="silh" d="M96 116 L62 340" stroke="var(--body)" stroke-width="26" stroke-linecap="round" fill="none"/>
+<path class="silh" d="M204 116 L238 340" stroke="var(--body)" stroke-width="26" stroke-linecap="round" fill="none"/>
+<path class="silh" d="M124 336 L116 560" stroke="var(--body)" stroke-width="38" stroke-linecap="round" fill="none"/>
+<path class="silh" d="M176 336 L184 560" stroke="var(--body)" stroke-width="38" stroke-linecap="round" fill="none"/>
+<g class="organ" data-id="brain" tabindex="0" role="button" aria-label="Мозг"><ellipse class="shape" cx="150" cy="44" rx="23" ry="19"/></g>
+<g class="organ" data-id="lungs" tabindex="0" role="button" aria-label="Лёгкие"><ellipse class="shape" cx="121" cy="160" rx="20" ry="36"/><ellipse class="shape" cx="179" cy="160" rx="20" ry="36"/></g>
+<g class="organ" data-id="liver" tabindex="0" role="button" aria-label="Печень"><ellipse class="shape" cx="126" cy="234" rx="28" ry="15"/></g>
+<g class="organ" data-id="stomach" tabindex="0" role="button" aria-label="Желудок"><ellipse class="shape" cx="177" cy="234" rx="19" ry="16"/></g>
+<g class="organ" data-id="kidneys" tabindex="0" role="button" aria-label="Почки"><ellipse class="shape" cx="116" cy="272" rx="8" ry="13"/><ellipse class="shape" cx="184" cy="272" rx="8" ry="13"/></g>
+<g class="organ" data-id="gut" tabindex="0" role="button" aria-label="Кишечник"><rect class="shape" x="120" y="290" width="60" height="44" rx="18"/></g>
+<g class="organ" data-id="heart" tabindex="0" role="button" aria-label="Сердце"><ellipse class="shape" cx="156" cy="184" rx="15" ry="17"/></g>
+</svg>
+</div>
+</div>
+</div>
+
+<div class="wrap">
+<section class="blk" id="systems">
+<h2>Системы органов</h2>
+<p class="muted">Органы работают вместе. Группы ниже совпадают с темами школьного курса биологии.</p>
+<div class="sys-list">
+<div class="sys-item"><h3>Опорно-двигательная</h3><p class="muted">Кости, суставы и мышцы. Держат тело и позволяют двигаться.</p></div>
+<div class="sys-item"><h3>Кровеносная</h3><p class="muted">Сердце и сосуды. Разносят по телу кислород и питательные вещества.</p></div>
+<div class="sys-item"><h3>Дыхательная</h3><p class="muted">Нос, трахея, лёгкие. Отвечают за газообмен.</p></div>
+<div class="sys-item"><h3>Пищеварительная</h3><p class="muted">Желудок, кишечник, печень. Перерабатывают пищу.</p></div>
+<div class="sys-item"><h3>Нервная</h3><p class="muted">Головной и спинной мозг, нервы. Управляют телом и связывают органы.</p></div>
+<div class="sys-item"><h3>Выделительная</h3><p class="muted">Почки, мочеточники, мочевой пузырь. Выводят продукты обмена.</p></div>
+<div class="sys-item"><h3>Эндокринная</h3><p class="muted">Железы. Вырабатывают гормоны.</p></div>
+<div class="sys-item"><h3>Иммунная</h3><p class="muted">Лимфоузлы, селезёнка. Защищают организм от инфекций.</p></div>
+</div>
+</section>
+
+<section class="blk" id="quiz">
+<h2>Мини-тест</h2>
+<p class="muted">Пять вопросов по органам со схемы.</p>
+<div class="quiz" id="quizbox"></div>
+</section>
+
+<section class="blk" id="glossary">
+<h2>Глоссарий</h2>
+<label for="q" class="muted">Найти термин</label><br>
+<input type="search" id="q" placeholder="Например, артерия" autocomplete="off">
+<dl id="terms"></dl>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">Учебный проект. Материалы подготовлены по школьной программе и не заменяют консультацию врача.</div></footer>
+
+<script>
+var ORGANS={
+heart:{n:"Сердце",s:"Кровеносная система",t:"Мышечный насос из четырёх камер. Сокращаясь, прогоняет кровь по сосудам всего тела."},
+lungs:{n:"Лёгкие",s:"Дыхательная система",t:"В лёгких кислород из воздуха переходит в кровь, а углекислый газ выводится наружу."},
+brain:{n:"Мозг",s:"Нервная система",t:"Центр управления организмом: отвечает за мышление, память, движения, а также за дыхание и работу сердца."},
+liver:{n:"Печень",s:"Пищеварительная система",t:"Обезвреживает вредные вещества, вырабатывает желчь для переваривания жиров и запасает гликоген."},
+stomach:{n:"Желудок",s:"Пищеварительная система",t:"Смешивает пищу с желудочным соком и начинает переваривание белков."},
+kidneys:{n:"Почки",s:"Выделительная система",t:"Фильтруют кровь, выводят лишнюю воду и продукты обмена в виде мочи."},
+gut:{n:"Кишечник",s:"Пищеварительная система",t:"В тонкой кишке питательные вещества всасываются в кровь, в толстой всасывается вода."}
+};
+var ORDER=["heart","lungs","brain","liver","stomach","kidneys","gut"];
+var chips=document.getElementById("chips");
+function pick(id){
+  var o=ORGANS[id];
+  document.getElementById("o-name").textContent=o.n;
+  document.getElementById("o-sys").textContent=o.s;
+  document.getElementById("o-text").textContent=o.t;
+  document.querySelectorAll(".organ").forEach(function(g){g.classList.toggle("on",g.dataset.id===id)});
+  chips.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.id===id)});
+}
+ORDER.forEach(function(id){
+  var b=document.createElement("button");
+  b.className="chip";b.dataset.id=id;b.textContent=ORGANS[id].n;b.setAttribute("aria-pressed","false");
+  b.onclick=function(){pick(id)};chips.appendChild(b);
+});
+document.querySelectorAll(".organ").forEach(function(g){
+  g.addEventListener("click",function(){pick(g.dataset.id)});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.id)}});
+});
+pick("heart");
+
+var QS=[
+{q:"Какой орган прогоняет кровь по сосудам?",o:["Печень","Сердце","Лёгкие","Почки"],a:1,e:"Сердце работает как насос."},
+{q:"Где происходит газообмен?",o:["В желудке","В почках","В лёгких","В печени"],a:2,e:"В лёгких кровь получает кислород и отдаёт углекислый газ."},
+{q:"Какой орган вырабатывает желчь?",o:["Печень","Желудок","Сердце","Мозг"],a:0,e:"Желчь образуется в печени и помогает переваривать жиры."},
+{q:"Что фильтруют почки?",o:["Воздух","Пищу","Кровь","Желчь"],a:2,e:"Почки очищают кровь и образуют мочу."},
+{q:"Какая система управляет работой организма и связывает органы?",o:["Выделительная","Нервная","Дыхательная","Опорно-двигательная"],a:1,e:"Нервная система передаёт сигналы между мозгом и органами."}
+];
+var qi=0,score=0,box=document.getElementById("quizbox");
+function renderQ(){
+  if(qi>=QS.length){
+    box.innerHTML="";
+    var h=document.createElement("h3");h.textContent="Результат: "+score+" из "+QS.length;
+    var p=document.createElement("p");p.className="muted";
+    p.textContent=score===QS.length?"Отлично, все ответы верные.":"Повторите органы на схеме и пройдите тест ещё раз.";
+    var b=document.createElement("button");b.className="btn";b.textContent="Пройти заново";
+    b.onclick=function(){qi=0;score=0;renderQ()};
+    box.append(h,p,b);return;
+  }
+  var d=QS[qi];box.innerHTML="";
+  var c=document.createElement("div");c.className="muted";c.textContent="Вопрос "+(qi+1)+" из "+QS.length;
+  var h=document.createElement("h3");h.textContent=d.q;
+  var ol=document.createElement("div");ol.className="opts";
+  var fb=document.createElement("div");fb.className="fb";fb.setAttribute("aria-live","polite");
+  var row=document.createElement("div");row.className="row";
+  var nx=document.createElement("button");nx.className="btn";nx.textContent=qi===QS.length-1?"Показать результат":"Следующий вопрос";nx.hidden=true;
+  nx.onclick=function(){qi++;renderQ()};
+  d.o.forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=function(){
+      ol.querySelectorAll("button").forEach(function(x,j){x.disabled=true;if(j===d.a)x.classList.add("right")});
+      if(i===d.a){score++;fb.textContent="Верно. "+d.e}else{b.classList.add("wrong");fb.textContent="Неверно. "+d.e}
+      nx.hidden=false;nx.focus();
+    };
+    ol.appendChild(b);
+  });
+  row.appendChild(nx);box.append(c,h,ol,fb,row);
+}
+renderQ();
+
+var TERMS=[
+["Альвеолы","Мельчайшие пузырьки в лёгких, где происходит газообмен."],
+["Аорта","Самая крупная артерия, по ней кровь выходит из сердца к органам."],
+["Артерия","Сосуд, по которому кровь идёт от сердца."],
+["Вена","Сосуд, по которому кровь возвращается к сердцу."],
+["Гемоглобин","Белок эритроцитов, который переносит кислород."],
+["Гормон","Вещество, которое вырабатывают железы и которое регулирует работу органов."],
+["Диафрагма","Мышца под лёгкими, которая участвует в дыхании."],
+["Нейрон","Нервная клетка, передающая сигналы."],
+["Нефрон","Структурная единица почки, в которой фильтруется кровь."],
+["Сустав","Подвижное соединение костей."]
+];
+var dl=document.getElementById("terms"),inp=document.getElementById("q");
+function renderT(){
+  var s=inp.value.trim().toLowerCase();dl.innerHTML="";var n=0;
+  TERMS.forEach(function(t){
+    if(s&&t[0].toLowerCase().indexOf(s)===-1&&t[1].toLowerCase().indexOf(s)===-1)return;
+    n++;var w=document.createElement("div");w.className="term";
+    var a=document.createElement("dt");a.textContent=t[0];
+    var b=document.createElement("dd");b.textContent=t[1];
+    w.append(a,b);dl.appendChild(w);
+  });
+  if(!n){var p=document.createElement("p");p.className="muted";p.textContent="Ничего не найдено. Попробуйте другое слово.";dl.appendChild(p)}
+}
+inp.addEventListener("input",renderT);renderT();
+</script>
+</body>
+</html>
